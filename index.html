@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>무릎마사지기 키워드 분석 보고서</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f0f4f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#0f172a;padding:24px 16px;}
+.wrap{max-width:900px;margin:0 auto;}
+.card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,0.07);margin-bottom:20px;}
+h1{font-size:2rem;font-weight:800;}
+h2{font-size:1.2rem;font-weight:700;color:#0f172a;margin-bottom:16px;}
+h3{font-size:.9rem;font-weight:600;color:#64748b;margin-bottom:4px;}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;}
+.metric-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,0.07);text-align:center;}
+.metric-val{font-size:1.5rem;font-weight:800;color:#0f172a;margin:8px 0 4px;}
+.metric-label{font-size:.8rem;color:#64748b;}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600;}
+.badge-green{background:#d1fae5;color:#065f46;}
+.badge-yellow{background:#fef3c7;color:#92400e;}
+.badge-red{background:#fee2e2;color:#991b1b;}
+.badge-blue{background:#e0f2fe;color:#0369a1;}
+.badge-gray{background:#f1f5f9;color:#475569;}
+.insight{background:#f0f9ff;border-left:3px solid #0284c7;padding:12px 16px;border-radius:0 8px 8px 0;margin-top:16px;font-size:.9rem;}
+table{width:100%;border-collapse:collapse;font-size:.85rem;}
+thead th{background:#0f172a;color:#fff;padding:10px 12px;text-align:left;white-space:nowrap;}
+tbody td{padding:9px 12px;border-bottom:1px solid #f1f5f9;white-space:nowrap;vertical-align:middle;}
+tbody tr:hover{background:#f8fafc;}
+td.td-title{white-space:normal;min-width:280px;}
+.product-link{color:#0f172a;text-decoration:none;}
+.product-link:hover{color:#0284c7;text-decoration:underline;}
+.sortable{cursor:pointer;user-select:none;}
+.sortable::after{content:'⇅';margin-left:4px;opacity:.5;}
+.sortable.asc::after{content:'▲';opacity:1;}
+.sortable.desc::after{content:'▼';opacity:1;}
+.rel-table thead th{background:#334155;}
+.rel-highlight td{background:#eff6ff;font-weight:600;}
+.score-table td,.score-table th{text-align:center;}
+.section-full{max-width:none!important;}
+.chart-wrap{position:relative;height:280px;}
+.chart-wrap-sm{position:relative;height:220px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:640px){.metrics{grid-template-columns:repeat(2,1fr);}.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1. 헤더 -->
+<div class="card" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 100%);color:#fff;margin-bottom:20px;">
+  <h1 style="color:#fff;">무릎마사지기</h1>
+  <p style="color:#94a3b8;margin-top:8px;font-size:.9rem;">키워드 종합 분석 보고서</p>
+  <p style="color:#64748b;font-size:.8rem;margin-top:4px;">분석일: 2026-03-18 &nbsp;|&nbsp; 데이터 기준일: 2026-03-17</p>
+</div>
+
+<!-- 2. 핵심 지표 -->
+<div class="metrics">
+  <div class="metric-card">
+    <h3>상품수</h3>
+    <div class="metric-val">34,441<span style="font-size:1rem;color:#64748b;">개</span></div>
+  </div>
+  <div class="metric-card">
+    <h3>월 검색수</h3>
+    <div class="metric-val">8,290<span style="font-size:1rem;color:#64748b;">회</span></div>
+  </div>
+  <div class="metric-card">
+    <h3>경쟁강도</h3>
+    <div class="metric-val">4.15</div>
+    <span class="badge badge-green">좋음 (B)</span>
+  </div>
+  <div class="metric-card">
+    <h3>Top10 매출 (6개월)</h3>
+    <div class="metric-val" style="font-size:1.3rem;">59.6만원</div>
+    <div class="metric-label">네이버페이 결제 기준</div>
+  </div>
+</div>
+
+<!-- 3. 트렌드 분석 -->
+<div class="card">
+  <h2>트렌드 분석 (3년)</h2>
+  <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+  <div class="insight">
+    <strong>📈 트렌드: 성장 (+27.5%)</strong><br>
+    최근 3개월 평균 7,690회 vs 전년 동기 6,033회. 2025년 중반부터 급격히 상승하여 5월(12,230) 피크 후 안정된 고수준 유지. 건강·관절 케어 관심 증가로 지속 성장 중.
+  </div>
+</div>
+
+<!-- 3-1. 연관 키워드 -->
+<div class="card">
+  <h2>연관 키워드 비교</h2>
+  <table class="rel-table">
+    <thead><tr><th>키워드</th><th>월 검색수</th><th>상품수</th><th>경쟁강도</th><th>Top10 월평균 매출</th></tr></thead>
+    <tbody>
+      <tr class="rel-highlight">
+        <td>무릎마사지기 <span class="badge badge-blue">분석 대상</span></td>
+        <td>8,290</td><td>34,441</td>
+        <td><span class="badge badge-green">좋음 (B)</span></td>
+        <td>9.9만원</td>
+      </tr>
+      <tr><td>무릎 마사지기 추천</td><td>130</td><td>34,545</td><td><span class="badge badge-red">아주나쁨 (F)</span></td><td>-</td></tr>
+      <tr><td>진동 무릎 마사지기</td><td>20</td><td>9,743</td><td><span class="badge badge-red">아주나쁨 (F)</span></td><td>-</td></tr>
+      <tr><td>저주파 무릎마사지기</td><td>100</td><td>3,062</td><td><span class="badge badge-red">나쁨 (D)</span></td><td>-</td></tr>
+      <tr><td>무릎 마사지기 ems</td><td>20</td><td>3,294</td><td><span class="badge badge-red">아주나쁨 (E)</span></td><td>-</td></tr>
+      <tr><td>ems무릎마사지기</td><td>50</td><td>1,198</td><td><span class="badge badge-red">나쁨 (D)</span></td><td>231만원</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 3-2. 시즌성 -->
+<div class="card">
+  <h2>시즌성 분석</h2>
+  <div class="chart-wrap"><canvas id="seasonChart"></canvas></div>
+  <div class="insight">
+    <strong>성수기:</strong> 5월(131), 1월(116) — 황금연휴·겨울 관절통 시즌에 수요 집중<br>
+    <strong>비수기:</strong> 3월(68) — 봄 환절기에 검색 감소
+  </div>
+</div>
+
+<!-- 4. 시장 현황 -->
+<div class="card">
+  <h2>시장 현황 (6개월 네이버페이 기준)</h2>
+  <table>
+    <thead><tr><th>구분</th><th>6개월 매출</th><th>6개월 판매량</th><th>평균 가격</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Top 10</strong></td><td>59.6만원</td><td>2개</td><td>158,300원</td></tr>
+      <tr><td><strong>Top 40</strong></td><td>2억 4,656만원</td><td>1,426개</td><td>154,700원</td></tr>
+    </tbody>
+  </table>
+  <div class="insight" style="margin-top:12px;">
+    ※ Top10 매출이 낮은 것은 네이버페이 결제 데이터 기준이며, 실제 시장 규모는 Top40 기준으로 판단 필요.
+  </div>
+</div>
+
+<!-- 5. 타겟 고객 분석 -->
+<div class="card">
+  <h2>타겟 고객 분석</h2>
+  <div class="grid2" style="margin-bottom:20px;">
+    <div>
+      <h3 style="margin-bottom:8px;">기기별 클릭 비율</h3>
+      <div class="chart-wrap-sm"><canvas id="deviceChart"></canvas></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px;">성별 클릭 비율</h3>
+      <div class="chart-wrap-sm"><canvas id="genderChart"></canvas></div>
+    </div>
+  </div>
+  <div style="margin-bottom:20px;">
+    <h3 style="margin-bottom:8px;">연령별 클릭 비율</h3>
+    <div style="position:relative;height:200px;"><canvas id="ageChart"></canvas></div>
+  </div>
+  <div>
+    <h3 style="margin-bottom:8px;">요일별 클릭 비율</h3>
+    <div class="chart-wrap-sm"><canvas id="dayChart"></canvas></div>
+  </div>
+  <div class="insight" style="margin-top:16px;">
+    <strong>핵심 타겟:</strong> 모바일(75%) 중심, 여성(56%)·남성(43%) 비교적 균등, <strong>40대(34.6%)가 최대 고객층</strong>. 30대(24%)·50대(21.9%)도 주요 타겟. 관절 통증 관련 중장년층 구매 의향 높음.
+  </div>
+</div>
+
+<!-- 6. 종합 평가 -->
+<div class="card">
+  <h2>종합 평가</h2>
+  <table class="score-table" style="margin-bottom:20px;">
+    <thead><tr><th>항목</th><th>점수</th><th>등급</th><th>기준값</th></tr></thead>
+    <tbody>
+      <tr><td>시장규모</td><td><strong>1점</strong></td><td><span class="badge badge-yellow">중형</span></td><td>월 검색수 8,290회</td></tr>
+      <tr><td>경쟁강도</td><td><strong>2점</strong></td><td><span class="badge badge-green">좋음 (B)</span></td><td>경쟁강도 4.15</td></tr>
+      <tr><td>트렌드</td><td><strong>1점</strong></td><td><span class="badge badge-green">성장</span></td><td>전년비 +27.5%</td></tr>
+      <tr><td>수익성</td><td><strong>0점</strong></td><td><span class="badge badge-red">낮음</span></td><td>Top10 월평균 9.9만원</td></tr>
+    </tbody>
+  </table>
+  <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:12px;">
+    <div style="font-size:2rem;font-weight:800;color:#d97706;">4점</div>
+    <div style="margin:8px 0;"><span class="badge badge-yellow" style="font-size:1rem;padding:6px 20px;">★☆☆ 신중검토</span></div>
+    <p style="color:#64748b;font-size:.9rem;margin-top:8px;">월 8,290회 중형 시장, 경쟁강도 양호(B)하고 성장세(+27.5%)이나 네이버페이 기준 수익성 데이터 낮음 — 오프라인/쿠팡 병행 전략과 차별화된 기능(성장판·EMS) 특화로 진입 검토.</p>
+  </div>
+</div>
+
+</div><!-- wrap 닫기 -->
+
+<!-- 7. 상품 목록 -->
+<div style="padding:0 16px 32px;">
+<div class="card section-full" style="max-width:none;">
+  <h2>상품 목록 (Top 40)</h2>
+  <div style="overflow-x:auto;width:100%;">
+  <table id="productTable">
+    <thead><tr>
+      <th class="sortable" data-col="0" data-type="num">순위</th>
+      <th>이미지</th><th>상품명</th><th>카테고리</th><th>판매처</th><th>셀러등급</th>
+      <th class="sortable" data-col="6" data-type="price">판매가</th>
+      <th>배송비</th>
+      <th class="sortable" data-col="8" data-type="num">찜</th>
+      <th class="sortable" data-col="9" data-type="review">리뷰</th>
+      <th class="sortable" data-col="10" data-type="score">평점</th>
+      <th class="sortable" data-col="11" data-type="date">등록일</th>
+      <th>판매처 수</th>
+    </tr></thead>
+    <tbody>
+<tr><td style="color:#0284c7;font-weight:700;">1</td><td><img src="https://shopping-phinf.pstatic.net/main_8834292/88342926252.13.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/10798420262" target="_blank" class="product-link">머슬아머 저주파 EMS 듀얼 무릎 마사지기 자극기 안마기 원적외선 근적외선 온열 찜질</a></td><td>저주파안마기</td><td>머슬아머</td><td><span class="badge badge-green">프리미엄</span></td><td>179,000원</td><td>0원</td><td>1772</td><td>2254건</td><td>4.84점</td><td>2024.09</td><td>1</td></tr>
+<tr><td style="color:#0284c7;font-weight:700;">2</td><td><img src="https://shopping-phinf.pstatic.net/main_8970311/89703110865.10.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/12158600160" target="_blank" class="product-link">백온담 국내산 특허 무릎 발목 발 마사지기 종아리 허벅지 EMS 저주파 저주파기</a></td><td>저주파안마기</td><td>백온담</td><td><span class="badge badge-blue">플래티넘</span></td><td>159,000원</td><td>0원</td><td>1103</td><td>684건</td><td>4.87점</td><td>2025.07</td><td>1</td></tr>
+<tr><td style="color:#0284c7;font-weight:700;">3</td><td><img src="https://shopping-phinf.pstatic.net/main_5858314/58583141221.20260120152930.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">에어웨이브 4인1 무릎 마사지기 화이트</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>177,000원</td><td>묶음</td><td>113</td><td>115건</td><td>4.83점</td><td>2026.01</td><td>2</td></tr>
+<tr><td>4</td><td><img src="https://shopping-phinf.pstatic.net/main_9009468/90094680446.7.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/12550169593" target="_blank" class="product-link">미르닥 무릎 저주파 마사지기 EMS 온열 찜질 무릎 피로 케어 팔꿈치 겸용</a></td><td>안마기</td><td>미르닥</td><td><span class="badge badge-gray">새싹</span></td><td>89,000원</td><td>0원</td><td>360</td><td>136건</td><td>4.92점</td><td>2025.10</td><td>1</td></tr>
+<tr><td>5</td><td><img src="https://shopping-phinf.pstatic.net/main_5346518/53465186703.20250408134030.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">아나파 ANAPA 미세전류 무릎 마사지기</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>72,900원</td><td>묶음</td><td>38</td><td>140건</td><td>4.87점</td><td>2025.03</td><td>7</td></tr>
+<tr><td>6</td><td><img src="https://shopping-phinf.pstatic.net/main_8804748/88047489885.3.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/10502984533" target="_blank" class="product-link">음파쑥쑥 성장판 무릎 마사지기</a></td><td>안마기</td><td>바디오랩</td><td><span class="badge badge-green">빅파워</span></td><td>328,000원</td><td>0원</td><td>261</td><td>460건</td><td>4.82점</td><td>2024.06</td><td>1</td></tr>
+<tr><td>7</td><td><img src="https://shopping-phinf.pstatic.net/main_1051367/10513670157.20250901163132.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">비타그램 에어롤렉스 의자형 안마기 WGT-9011</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>199,000원</td><td>묶음</td><td>44</td><td>1079건</td><td>4.81점</td><td>2016.10</td><td>3</td></tr>
+<tr><td>8</td><td><img src="https://shopping-phinf.pstatic.net/main_8812786/88127862350.3.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/10583356761" target="_blank" class="product-link">저주파 마사지기 무릎 마사지기 손목 허리 목 안마기 TENS EMS 통감</a></td><td>저주파안마기</td><td>통감 마사지기</td><td><span class="badge badge-yellow">파워</span></td><td>59,000원</td><td>0원</td><td>312</td><td>321건</td><td>4.88점</td><td>2024.07</td><td>1</td></tr>
+<tr><td>9</td><td><img src="https://shopping-phinf.pstatic.net/main_5678656/56786569837.20250918193509.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">페인바이 100hz 속근 저주파기 무릎 발 전용 EMS 저주파 마사지기</td><td>저주파안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>149,000원</td><td>묶음</td><td>7</td><td>3656건</td><td>4.74점</td><td>2025.09</td><td>7</td></tr>
+<tr><td>10</td><td><img src="https://shopping-phinf.pstatic.net/main_2408819/24088199159.20210714121537.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">오아 듀얼 무릎 마사지기 V2 OMS-008BE_1</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>118,000원</td><td>묶음</td><td>32</td><td>492건</td><td>4.73점</td><td>2020.09</td><td>11</td></tr>
+<tr><td>11</td><td><img src="https://shopping-phinf.pstatic.net/main_2623924/26239244271.20230307121752.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">아이오랩 골드라이너 무선 핸디 마사지기 안마기</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>63,100원</td><td>묶음</td><td>1018</td><td>1991건</td><td>4.78점</td><td>2021.03</td><td>6</td></tr>
+<tr><td>12</td><td><img src="https://shopping-phinf.pstatic.net/main_8830690/88306908278.4.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/10762402356" target="_blank" class="product-link">키마니큼 성장판 마사지기 3세대 온열기 찜질기 자극기 청소년 무릎 마사지기</a></td><td>안마기</td><td>키마니큼</td><td><span class="badge badge-gray">씨앗</span></td><td>109,000원</td><td>0원</td><td>200</td><td>140건</td><td>4.69점</td><td>2024.08</td><td>1</td></tr>
+<tr><td>13</td><td><img src="https://shopping-phinf.pstatic.net/main_5457905/54579053681.20250809002026.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">필립스 무릎 마사지기 어깨 팔꿈치 2개입 세트 PPM5302DB</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>126,650원</td><td>묶음</td><td>3</td><td>75건</td><td>4.67점</td><td>2025.05</td><td>13</td></tr>
+<tr><td>14</td><td><img src="https://shopping-phinf.pstatic.net/main_5807017/58070170502.3.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://link.coupang.com/re/PCSNAVERPCSDP?pageKey=2697086894&ctag=2697086894&lptag=l122029096487&itemId=79261800294&vendorItemId=94182890298&spec=10305198" target="_blank" class="product-link">트리아이나 마사지기 4in1 무릎마사지기 지압 온열 진동 저주파 마사지기 안마기 A350</a></td><td>저주파안마기</td><td>쿠팡</td><td><span class="badge badge-blue">플래티넘</span></td><td>177,000원</td><td>0원</td><td>0</td><td>외부</td><td>외부</td><td>2025.12</td><td>1</td></tr>
+<tr><td>15</td><td><img src="https://shopping-phinf.pstatic.net/main_5858375/58583757282.20260120161115.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">멜킨 찜질 마사지기 그레이</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>66,000원</td><td>묶음</td><td>2</td><td>1348건</td><td>4.62점</td><td>2026.01</td><td>4</td></tr>
+<tr><td>16</td><td><img src="https://shopping-phinf.pstatic.net/main_5048475/50484758705.20241217152608.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">알로코리아 바디그랩 온열 저주파 손목 마사지기 AWM1 무릎 팔꿈치 EMS 마사지 안마기</td><td>저주파안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>44,400원</td><td>묶음</td><td>51</td><td>1398건</td><td>4.75점</td><td>2024.09</td><td>15</td></tr>
+<tr><td>17</td><td><img src="https://shopping-phinf.pstatic.net/main_5819212/58192121747.20251218211512.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">와이투에스 트리아이나 에어웨이브 4in1 무릎마사지기 A350</td><td>저주파안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>187,000원</td><td>묶음</td><td>8</td><td>-</td><td>-</td><td>2025.12</td><td>4</td></tr>
+<tr><td>18</td><td><img src="https://shopping-phinf.pstatic.net/main_5916563/59165638618.20260306144354.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">백온담 저주파 EMS 무릎 발목 발 마사지기 1개</td><td>저주파안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>179,000원</td><td>묶음</td><td>1</td><td>-</td><td>-</td><td>2026.03</td><td>2</td></tr>
+<tr><td>19</td><td><img src="https://shopping-phinf.pstatic.net/main_5804514/58045145638.20260130041451.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">루홈 온열 무릎마사지기 DC-HM004M</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>32,800원</td><td>묶음</td><td>10</td><td>138건</td><td>4.91점</td><td>2025.12</td><td>12</td></tr>
+<tr><td>20</td><td><img src="https://shopping-phinf.pstatic.net/main_2234201/22342019110.20240430140824.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">제스파 더블 무릎 마사지기 무선 온열 찜질 안마기 ZP2410</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>219,000원</td><td>묶음</td><td>5</td><td>225건</td><td>4.72점</td><td>2020.03</td><td>5</td></tr>
+<tr><td>21</td><td><img src="https://shopping-phinf.pstatic.net/main_8941245/89412452285.6.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/11867941691" target="_blank" class="product-link">무선무릎마사지기 성장판자극 통증케어 근육이완 피로개선 온열 찜질 진동 적외선 레이저 기능</a></td><td>안마기</td><td>우리피엠에스 주식회사</td><td><span class="badge badge-gray">새싹</span></td><td>74,000원</td><td>0원</td><td>137</td><td>42건</td><td>4.74점</td><td>2025.05</td><td>1</td></tr>
+<tr><td>22</td><td><img src="https://shopping-phinf.pstatic.net/main_5339696/53396967461.1.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://zerte.co.kr/product/detail.html?product_no=12&cate_no=24&display_group=1&cafe_mkt=naver_ks&mkt_in=Y&ghost_mall_id=naver&ref=naver_open" target="_blank" class="product-link">제르테 심부 저주파 올인원 케어 무릎 허리 어깨</a></td><td>안마기</td><td>제르테</td><td><span class="badge badge-gray">새싹</span></td><td>149,000원</td><td>0원</td><td>8</td><td>외부</td><td>외부</td><td>2025.03</td><td>1</td></tr>
+<tr><td>23</td><td><img src="https://shopping-phinf.pstatic.net/main_8821312/88213127961.4.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/10668622047" target="_blank" class="product-link">딥큐 국내특허 무릎전용 마사지기 저주파 EMS 온열찜질 연골 근육 휴대용</a></td><td>저주파안마기</td><td>deep.Q</td><td><span class="badge badge-gray">새싹</span></td><td>129,000원</td><td>3,000원</td><td>203</td><td>438건</td><td>4.81점</td><td>2024.07</td><td>1</td></tr>
+<tr><td>24</td><td><img src="https://shopping-phinf.pstatic.net/main_8932308/89323083875.5.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/11778573288" target="_blank" class="product-link">필립스마사지 3D 공기압 무릎 안마기 세트 PPM5522DB</a></td><td>안마기</td><td>필립스 헬스케어</td><td><span class="badge badge-green">빅파워</span></td><td>175,000원</td><td>0원</td><td>193</td><td>89건</td><td>4.83점</td><td>2025.04</td><td>1</td></tr>
+<tr><td>25</td><td><img src="https://shopping-phinf.pstatic.net/main_8731138/87311381493.2.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/9766879221" target="_blank" class="product-link">관절고백 저주파 무릎마사지기 허리 어깨 손목 관절근육통완화 의료기기</a></td><td>저주파안마기</td><td>위드웰withwell</td><td><span class="badge badge-green">프리미엄</span></td><td>298,000원</td><td>0원</td><td>104</td><td>7건</td><td>4.71점</td><td>2024.01</td><td>1</td></tr>
+<tr><td>26</td><td><img src="https://shopping-phinf.pstatic.net/main_1203529/12035293266.20220208103621.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">닥터웰 핸드안마기 6종 교체봉 마사지기 DWH-2010</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>46,320원</td><td>묶음</td><td>22</td><td>492건</td><td>4.79점</td><td>2017.08</td><td>11</td></tr>
+<tr><td>27</td><td><img src="https://shopping-phinf.pstatic.net/main_9026096/90260963791.4.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/12716452867" target="_blank" class="product-link">[국내생산] 힐즈풋 무릎 발목 마사지기 관절 통증 무릎 안마기 EMS 저주파 마사지기</a></td><td>안마기</td><td>리빙생활연구소</td><td><span class="badge badge-gray">새싹</span></td><td>128,000원</td><td>0원</td><td>35</td><td>12건</td><td>5점</td><td>2025.11</td><td>1</td></tr>
+<tr><td>28</td><td><img src="https://shopping-phinf.pstatic.net/main_4811954/48119544164.20240601180507.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">클럭 무릎 마사지기 세트</td><td>저주파안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>69,900원</td><td>묶음</td><td>16</td><td>31건</td><td>4.71점</td><td>2024.06</td><td>3</td></tr>
+<tr><td>29</td><td><img src="https://shopping-phinf.pstatic.net/main_5425839/5425839631.20220322112427.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">웰뷰텍 세븐라이너 뉴 다람쥐 핸디형 마사지기 V-888</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>52,890원</td><td>묶음</td><td>55</td><td>834건</td><td>4.83점</td><td>2009.07</td><td>125</td></tr>
+<tr><td>30</td><td><img src="https://shopping-phinf.pstatic.net/main_8989609/89896099731.1.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/12351589014" target="_blank" class="product-link">힐로빔 조인트빔 V2 무릎 마사지기 저주파 EMS 안마기 원적외선 근적외선</a></td><td>안마기</td><td>힐로빔</td><td><span class="badge badge-green">빅파워</span></td><td>151,900원</td><td>0원</td><td>51</td><td>24건</td><td>4.92점</td><td>2025.09</td><td>1</td></tr>
+<tr><td>31</td><td><img src="https://shopping-phinf.pstatic.net/main_3854775/38547756619.20230619100734.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">오아 바디스팟 Knee OMS-013BK</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>44,800원</td><td>묶음</td><td>15</td><td>314건</td><td>4.75점</td><td>2023.03</td><td>6</td></tr>
+<tr><td>32</td><td><img src="https://shopping-phinf.pstatic.net/main_3216945/32169459167.20231006114251.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">멜킨스포츠 멜킨 바른 그래핀 무릎 원적외선 온열 찜질 마사지기</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>67,100원</td><td>묶음</td><td>48</td><td>22건</td><td>4.55점</td><td>2022.05</td><td>19</td></tr>
+<tr><td>33</td><td><img src="https://shopping-phinf.pstatic.net/main_1146173/11461734455.20241029092013.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">오아 두드림 마사지기 OA-MA200</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>44,800원</td><td>묶음</td><td>8</td><td>305건</td><td>4.78점</td><td>2017.05</td><td>11</td></tr>
+<tr><td>34</td><td><img src="https://shopping-phinf.pstatic.net/main_8241237/82412370832.3.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/4867847377" target="_blank" class="product-link">발락 EMS 무릎 마사지기 저주파 마사지 안마기</a></td><td>저주파안마기</td><td>TXG생활건강</td><td><span class="badge badge-green">빅파워</span></td><td>79,700원</td><td>0원</td><td>70</td><td>400건</td><td>4.8점</td><td>2020.03</td><td>1</td></tr>
+<tr><td>35</td><td><img src="https://shopping-phinf.pstatic.net/main_8252921/82529211008.46.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/4984690458" target="_blank" class="product-link">클럭 무릎 마사지기 / 무릎 더블 패키지 / 선물세트 안마기 부모님 효도 생신 건강 기념일 / 하체 무릎 발</a></td><td>안마기</td><td>클럭</td><td><span class="badge badge-green">빅파워</span></td><td>134,900원</td><td>0원</td><td>33</td><td>947건</td><td>4.6점</td><td>2020.06</td><td>1</td></tr>
+<tr><td>36</td><td><img src="https://shopping-phinf.pstatic.net/main_5463042/54630422344.1.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://link.coupang.com/re/PCSNAVERPCSDP?pageKey=7541388235&ctag=7541388235&lptag=l21485009610&itemId=0068194150&vendorItemId=73308219658&spec=10305197" target="_blank" class="product-link">오아 바디스팟 knee 마사지기</a></td><td>안마기</td><td>쿠팡</td><td><span class="badge badge-blue">플래티넘</span></td><td>44,800원</td><td>0원</td><td>1</td><td>외부</td><td>외부</td><td>2025.05</td><td>1</td></tr>
+<tr><td>37</td><td><img src="https://shopping-phinf.pstatic.net/main_2853496/28534961441.20230216114828.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">테라바디 웨이브 듀오 진동 마사지볼</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>113,520원</td><td>묶음</td><td>7</td><td>259건</td><td>4.75점</td><td>2021.08</td><td>10</td></tr>
+<tr><td>38</td><td><img src="https://shopping-phinf.pstatic.net/main_2633865/26338659615.20240424165222.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title">제스파 목어깨 마사지기 ZP2361</td><td>안마기</td><td>묶음</td><td><span class="badge badge-gray">묶음</span></td><td>129,000원</td><td>묶음</td><td>15</td><td>223건</td><td>4.75점</td><td>2021.03</td><td>7</td></tr>
+<tr><td>39</td><td><img src="https://shopping-phinf.pstatic.net/main_8394275/83942756739.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/6398256406" target="_blank" class="product-link">마사지펜 무릎 허리 근막 가정용 저주파 ems 마사지 기 릴렉스펜 3모드</a></td><td>저주파안마기</td><td>COSTMALL</td><td><span class="badge badge-green">빅파워</span></td><td>9,900원</td><td>0원</td><td>119</td><td>464건</td><td>4.44점</td><td>2023.03</td><td>1</td></tr>
+<tr><td>40</td><td><img src="https://shopping-phinf.pstatic.net/main_8841541/88415414687.6.jpg" width="72" style="object-fit:contain;height:72px;"></td><td class="td-title"><a href="https://smartstore.naver.com/main/products/10870908674" target="_blank" class="product-link">에이든 식스셀 무릎 마사지기 3단 공기압 관절 보호대 온열 찜질기 무선 마사지 기계</a></td><td>안마기</td><td>에이든 공식스토어</td><td><span class="badge badge-yellow">파워</span></td><td>59,900원</td><td>0원</td><td>60</td><td>106건</td><td>4.75점</td><td>2024.10</td><td>1</td></tr>
+
+    </tbody>
+  </table>
+  </div>
+</div>
+</div>
+
+<script>
+const vertLine={id:'vertLine',beforeDraw(chart){const{ctx,chartArea,tooltip}=chart;if(!tooltip._active||!tooltip._active.length)return;const x=tooltip._active[0].element.x;ctx.save();ctx.beginPath();ctx.moveTo(x,chartArea.top);ctx.lineTo(x,chartArea.bottom);ctx.lineWidth=1;ctx.strokeStyle='rgba(2,132,199,0.3)';ctx.stroke();ctx.restore();}};
+new Chart(document.getElementById('trendChart'),{type:'line',data:{
+  labels:["23.03","23.04","23.05","23.06","23.07","23.08","23.09","23.10","23.11","23.12","24.01","24.02","24.03","24.04","24.05","24.06","24.07","24.08","24.09","24.10","24.11","24.12","25.01","25.02","25.03","25.04","25.05","25.06","25.07","25.08","25.09","25.10","25.11","25.12","26.01","26.02"],
+  datasets:[{label:'월 검색수',data:[2080,5850,5740,3320,3200,3380,4790,4600,4660,4370,4880,4630,4680,5100,5590,4540,4200,4590,5320,4640,4850,6070,7980,4050,5420,6380,12230,8720,9350,10120,9220,8800,8980,6860,7930,8280],borderColor:'#0284c7',backgroundColor:'rgba(2,132,199,0.08)',borderWidth:2,pointRadius:3,pointHoverRadius:5,fill:true,tension:0.3}]
+},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#fff',titleColor:'#0f172a',bodyColor:'#64748b',borderColor:'#e2e8f0',borderWidth:1},datalabels:{display:false}},scales:{x:{grid:{color:'#f1f5f9'},ticks:{maxTicksLimit:12,font:{size:11}}},y:{grid:{color:'#f1f5f9'},ticks:{font:{size:11}}}}},plugins:[vertLine]});
+
+const sVals=[116,94,68,97,131,92,93,101,108,101,103,96];
+new Chart(document.getElementById('seasonChart'),{type:'bar',plugins:[ChartDataLabels],data:{labels:['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],datasets:[{data:sVals,backgroundColor:sVals.map(v=>v>=120?'#059669':v>=100?'#0284c7':'#94a3b8'),borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',font:{size:11,weight:'bold'},formatter:v=>v,color:'#0f172a'}},scales:{x:{grid:{display:false}},y:{grid:{color:'#f1f5f9'},min:0,max:160}}}});
+
+new Chart(document.getElementById('deviceChart'),{type:'bar',plugins:[ChartDataLabels],data:{labels:['모바일','PC'],datasets:[{data:[75,24],backgroundColor:['#0284c7','#94a3b8'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',font:{size:13,weight:'bold'},formatter:v=>v+'%',color:'#0f172a'}},scales:{x:{grid:{display:false}},y:{grid:{color:'#f1f5f9'},min:0,max:100}}}});
+
+new Chart(document.getElementById('genderChart'),{type:'bar',plugins:[ChartDataLabels],data:{labels:['여성','남성'],datasets:[{data:[56,43],backgroundColor:['#ec4899','#0284c7'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',font:{size:13,weight:'bold'},formatter:v=>v+'%',color:'#0f172a'}},scales:{x:{grid:{display:false}},y:{grid:{color:'#f1f5f9'},min:0,max:100}}}});
+
+new Chart(document.getElementById('ageChart'),{type:'bar',plugins:[ChartDataLabels],data:{labels:['10대','20대','30대','40대','50대','60대'],datasets:[{data:[0.62,8.23,23.98,34.62,21.92,10.64],backgroundColor:'#0284c7',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'right',font:{size:11,weight:'bold'},formatter:v=>v+'%',color:'#0f172a'}},scales:{x:{grid:{color:'#f1f5f9'},min:0,max:42},y:{grid:{display:false}}}}});
+
+new Chart(document.getElementById('dayChart'),{type:'bar',plugins:[ChartDataLabels],data:{labels:['월','화','수','목','금','토','일'],datasets:[{data:[15.17,15.31,14.85,14.2,13.36,13.14,13.97],backgroundColor:'#0284c7',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'top',font:{size:11,weight:'bold'},formatter:v=>v+'%',color:'#0f172a'}},scales:{x:{grid:{display:false}},y:{grid:{color:'#f1f5f9'},min:11,max:17}}}});
+
+(function(){
+  const parseVal=(text,type)=>{const t=text.trim();if(t==='-'||t==='외부'||t==='묶음')return -Infinity;if(type==='num')return parseFloat(t.replace(/,/g,''))||0;if(type==='price')return parseFloat(t.replace(/[,원]/g,''))||0;if(type==='review')return parseFloat(t.replace(/[,건]/g,''))||0;if(type==='score')return parseFloat(t.replace('점',''))||0;if(type==='date')return t;return t;};
+  let sortCol=null,sortDir=1;
+  document.querySelectorAll('th.sortable').forEach(th=>{th.addEventListener('click',()=>{const col=parseInt(th.dataset.col),type=th.dataset.type;if(sortCol===col){sortDir*=-1;}else{sortCol=col;sortDir=1;}document.querySelectorAll('th.sortable').forEach(h=>h.classList.remove('asc','desc'));th.classList.add(sortDir===1?'asc':'desc');const tbody=th.closest('table').querySelector('tbody');const rows=Array.from(tbody.querySelectorAll('tr'));rows.sort((a,b)=>{const av=parseVal(a.querySelectorAll('td')[col]?.innerText||'',type);const bv=parseVal(b.querySelectorAll('td')[col]?.innerText||'',type);if(av===-Infinity&&bv===-Infinity)return 0;if(av===-Infinity)return 1;if(bv===-Infinity)return -1;return typeof av==='string'?av.localeCompare(bv)*sortDir:(av-bv)*sortDir;});rows.forEach(r=>tbody.appendChild(r));});});
+})();
+</script>
+</body>
+</html>
